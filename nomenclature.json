@@ -1,0 +1,282 @@
+{
+  "types": [
+    {
+      "mnemonique": "TYPE_SITE",
+      "label_default": "Type de sites",
+      "definition_default": "Nomenclature des types de sites suivis dans gn_monitoring."
+    },
+    {
+      "mnemonique": "LIMI_STATUT_PROTEC",
+      "label_default": "Statut de protection (limicoles côtiers)",
+      "definition_default": "Statut de protection du site de comptage des limicoles côtiers."
+    },
+    {
+      "mnemonique": "LIMI_DOMAINE",
+      "label_default": "Domaine (limicoles côtiers)",
+      "definition_default": "Domaine terrestre, maritime ou mixte du site de comptage des limicoles côtiers."
+    },
+    {
+      "mnemonique": "LIMI_TYPE_COMPTAGE",
+      "label_default": "Type de comptage (limicoles côtiers)",
+      "definition_default": "Comptage total ou partiel du site lors de la visite."
+    },
+    {
+      "mnemonique": "LIMI_TYPE_DENOMBREMENT",
+      "label_default": "Type de dénombrement (limicoles côtiers)",
+      "definition_default": "Moyen utilisé pour le dénombrement lors de la visite."
+    },
+    {
+      "mnemonique": "LIMI_ETAT_EAU_TER",
+      "label_default": "État de l'eau en domaine terrestre (limicoles côtiers)",
+      "definition_default": "État de l'eau sur la partie terrestre du site lors de la visite."
+    },
+    {
+      "mnemonique": "LIMI_ETAT_EAU_DPM",
+      "label_default": "État de l'eau en domaine maritime (limicoles côtiers)",
+      "definition_default": "État de la marée sur la partie maritime du site lors de la visite."
+    },
+    {
+      "mnemonique": "LIMI_METEO",
+      "label_default": "Conditions météorologiques (limicoles côtiers)",
+      "definition_default": "Conditions météorologiques générales lors de la visite."
+    },
+    {
+      "mnemonique": "LIMI_PRECISION_COMPTAGE",
+      "label_default": "Précision du comptage (limicoles côtiers)",
+      "definition_default": "Qualité du comptage de l'espèce observée."
+    }
+  ],
+  "nomenclatures": [
+    {
+      "type": "TYPE_SITE",
+      "cd_nomenclature": "LIMICOLES",
+      "mnemonique": "LIMICOLES",
+      "label_default": "Site de comptage limicoles côtiers",
+      "definition_default": "Site de comptage du protocole de suivi des limicoles côtiers"
+    },
+    {
+      "type": "LIMI_STATUT_PROTEC",
+      "cd_nomenclature": "RNN",
+      "mnemonique": "RNN",
+      "label_default": "Réserve naturelle nationale",
+      "definition_default": "Réserve naturelle nationale"
+    },
+    {
+      "type": "LIMI_STATUT_PROTEC",
+      "cd_nomenclature": "RNR",
+      "mnemonique": "RNR",
+      "label_default": "Réserve naturelle régionale",
+      "definition_default": "Réserve naturelle régionale"
+    },
+    {
+      "type": "LIMI_STATUT_PROTEC",
+      "cd_nomenclature": "RNC",
+      "mnemonique": "RNC",
+      "label_default": "Réserve naturelle de Corse",
+      "definition_default": "Réserve naturelle de Corse"
+    },
+    {
+      "type": "LIMI_STATUT_PROTEC",
+      "cd_nomenclature": "RCFS",
+      "mnemonique": "RCFS",
+      "label_default": "Réserve de chasse et de faune sauvage",
+      "definition_default": "Réserve de chasse et de faune sauvage"
+    },
+    {
+      "type": "LIMI_STATUT_PROTEC",
+      "cd_nomenclature": "APPB",
+      "mnemonique": "APPB",
+      "label_default": "Arrêté de protection de biotope",
+      "definition_default": "Arrêté préfectoral de protection de biotope"
+    },
+    {
+      "type": "LIMI_STATUT_PROTEC",
+      "cd_nomenclature": "N2000",
+      "mnemonique": "N2000",
+      "label_default": "Site Natura 2000",
+      "definition_default": "Site Natura 2000 (ZPS / ZSC)"
+    },
+    {
+      "type": "LIMI_STATUT_PROTEC",
+      "cd_nomenclature": "CDL",
+      "mnemonique": "CDL",
+      "label_default": "Site du Conservatoire du littoral",
+      "definition_default": "Site du Conservatoire du littoral"
+    },
+    {
+      "type": "LIMI_STATUT_PROTEC",
+      "cd_nomenclature": "RCM",
+      "mnemonique": "RCM",
+      "label_default": "Réserve de chasse maritime",
+      "definition_default": "Réserve de chasse maritime"
+    },
+    {
+      "type": "LIMI_STATUT_PROTEC",
+      "cd_nomenclature": "ZPS",
+      "mnemonique": "ZPS",
+      "label_default": "Zone de protection spéciale",
+      "definition_default": "Zone de protection spéciale (Natura 2000, directive Oiseaux)"
+    },
+    {
+      "type": "LIMI_STATUT_PROTEC",
+      "cd_nomenclature": "ENS",
+      "mnemonique": "ENS",
+      "label_default": "Espace naturel sensible",
+      "definition_default": "Espace naturel sensible (département)"
+    },
+    {
+      "type": "LIMI_STATUT_PROTEC",
+      "cd_nomenclature": "PNM",
+      "mnemonique": "PNM",
+      "label_default": "Parc naturel marin",
+      "definition_default": "Parc naturel marin"
+    },
+    {
+      "type": "LIMI_STATUT_PROTEC",
+      "cd_nomenclature": "AUTRE",
+      "mnemonique": "AUTRE",
+      "label_default": "Autre statut",
+      "definition_default": "Autre statut de protection (à préciser dans la description du site)"
+    },
+    {
+      "type": "LIMI_STATUT_PROTEC",
+      "cd_nomenclature": "AUCUN",
+      "mnemonique": "AUCUN",
+      "label_default": "Aucun statut",
+      "definition_default": "Site sans statut de protection"
+    },
+    {
+      "type": "LIMI_DOMAINE",
+      "cd_nomenclature": "TER",
+      "mnemonique": "TER",
+      "label_default": "Terrestre",
+      "definition_default": "Site entièrement en domaine terrestre"
+    },
+    {
+      "type": "LIMI_DOMAINE",
+      "cd_nomenclature": "MAR",
+      "mnemonique": "MAR",
+      "label_default": "Maritime",
+      "definition_default": "Site entièrement en domaine public maritime"
+    },
+    {
+      "type": "LIMI_DOMAINE",
+      "cd_nomenclature": "MIXTE",
+      "mnemonique": "MIXTE",
+      "label_default": "Mixte",
+      "definition_default": "Site à la fois en domaine terrestre et en domaine public maritime"
+    },
+    {
+      "type": "LIMI_TYPE_COMPTAGE",
+      "cd_nomenclature": "TOTAL",
+      "mnemonique": "TOTAL",
+      "label_default": "Total",
+      "definition_default": "L'ensemble du site a été compté"
+    },
+    {
+      "type": "LIMI_TYPE_COMPTAGE",
+      "cd_nomenclature": "PARTIEL",
+      "mnemonique": "PARTIEL",
+      "label_default": "Partiel",
+      "definition_default": "Seule une partie du site a été comptée"
+    },
+    {
+      "type": "LIMI_TYPE_DENOMBREMENT",
+      "cd_nomenclature": "TER",
+      "mnemonique": "TER",
+      "label_default": "Terrestre",
+      "definition_default": "Dénombrement depuis la terre"
+    },
+    {
+      "type": "LIMI_TYPE_DENOMBREMENT",
+      "cd_nomenclature": "AER",
+      "mnemonique": "AER",
+      "label_default": "Aérien",
+      "definition_default": "Dénombrement depuis un aéronef"
+    },
+    {
+      "type": "LIMI_TYPE_DENOMBREMENT",
+      "cd_nomenclature": "BAT",
+      "mnemonique": "BAT",
+      "label_default": "Bateau",
+      "definition_default": "Dénombrement depuis un bateau"
+    },
+    {
+      "type": "LIMI_ETAT_EAU_TER",
+      "cd_nomenclature": "NORMAL",
+      "mnemonique": "NORMAL",
+      "label_default": "Normal",
+      "definition_default": "Niveau d'eau normal"
+    },
+    {
+      "type": "LIMI_ETAT_EAU_TER",
+      "cd_nomenclature": "ASSECHE",
+      "mnemonique": "ASSECHE",
+      "label_default": "Asséché",
+      "definition_default": "Plan d'eau asséché"
+    },
+    {
+      "type": "LIMI_ETAT_EAU_TER",
+      "cd_nomenclature": "GELE",
+      "mnemonique": "GELE",
+      "label_default": "Gelé",
+      "definition_default": "Plan d'eau gelé"
+    },
+    {
+      "type": "LIMI_ETAT_EAU_DPM",
+      "cd_nomenclature": "HM",
+      "mnemonique": "HM",
+      "label_default": "Haute mer",
+      "definition_default": "Comptage réalisé à marée haute"
+    },
+    {
+      "type": "LIMI_ETAT_EAU_DPM",
+      "cd_nomenclature": "BM",
+      "mnemonique": "BM",
+      "label_default": "Basse mer",
+      "definition_default": "Comptage réalisé à marée basse"
+    },
+    {
+      "type": "LIMI_METEO",
+      "cd_nomenclature": "BONNES",
+      "mnemonique": "BONNES",
+      "label_default": "Bonnes",
+      "definition_default": "Bonnes conditions d'observation"
+    },
+    {
+      "type": "LIMI_METEO",
+      "cd_nomenclature": "MEDIOCRES",
+      "mnemonique": "MEDIOCRES",
+      "label_default": "Médiocres",
+      "definition_default": "Conditions d'observation médiocres"
+    },
+    {
+      "type": "LIMI_METEO",
+      "cd_nomenclature": "MAUVAISES",
+      "mnemonique": "MAUVAISES",
+      "label_default": "Mauvaises",
+      "definition_default": "Mauvaises conditions d'observation"
+    },
+    {
+      "type": "LIMI_PRECISION_COMPTAGE",
+      "cd_nomenclature": "BONNE",
+      "mnemonique": "BONNE",
+      "label_default": "Bonne précision",
+      "definition_default": "Effectif compté avec une bonne précision"
+    },
+    {
+      "type": "LIMI_PRECISION_COMPTAGE",
+      "cd_nomenclature": "SOUS_EST",
+      "mnemonique": "SOUS_EST",
+      "label_default": "Sous-estimation",
+      "definition_default": "Effectif probablement sous-estimé"
+    },
+    {
+      "type": "LIMI_PRECISION_COMPTAGE",
+      "cd_nomenclature": "NON_COMPTE",
+      "mnemonique": "NON_COMPTE",
+      "label_default": "Non compté",
+      "definition_default": "Espèce présente mais effectif non compté"
+    }
+  ]
+}

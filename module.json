@@ -1,9 +1,11 @@
 {
-    "module_label":"Limicoles Côtiers",
-    "module_desc":"Module de suivi des limicoles côtiers porté par Réserves Naturelles de France",
-    "permission_objects" : [
-        "GNM_GRP_SITES",
-        "GNM_SITES",
-        "GNM_VISITES"
-    ]
+  "module_label": "Limicoles côtiers",
+  "module_desc": "Module de suivi des limicoles côtiers porté par Réserves Naturelles de France",
+  "genre": "M",
+  "b_draw_sites_group": true,
+  "specific": {
+    "b_draw_sites_group": {
+      "hidden": false
+    }
+  }
 }

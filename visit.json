@@ -1,6 +1,13 @@
 {
+  "genre": "F",
+  "label": "Visite",
+  "label_list": "Visites",
+  "sorts": [
+    {"prop": "visit_date_min", "dir": "desc"}
+  ],
   "display_properties": [
     "visit_date_min",
+    "visit_date_max",
     "cycle",
     "obsv_histo",
     "comptage",
@@ -20,10 +27,22 @@
   "display_list": [
     "visit_date_min",
     "cycle",
-    "obsv_histo",
+    "comptage",
     "nb_observations"
   ],
   "specific": {
+    "visit_date_min": {
+      "type_widget": "date",
+      "attribut_label": "Date du comptage (début)",
+      "required": true
+    },
+    "visit_date_max": {
+      "type_widget": "date",
+      "attribut_label": "Date du comptage (fin)",
+      "required": false,
+      "hidden": false,
+      "definition": "À renseigner uniquement si le comptage s'est étalé sur plusieurs jours."
+    },
     "observers": {
       "hidden": true,
       "required": false
@@ -31,89 +50,103 @@
     "obsv_histo": {
       "type_widget": "text",
       "attribut_label": "Observateurs",
-      "required": true
+      "required": false,
+      "definition": "Observateurs ou structure(s) ayant réalisé le comptage, en texte libre."
     },
     "cycle": {
       "type_widget": "text",
-      "attribut_label": "Cycle Annuel",
-      "hidden" : true
+      "attribut_label": "Cycle annuel",
+      "required": false,
+      "hidden": false,
+      "definition": "Calculé automatiquement à partir de la date : juillet N à juin N+1 = cycle « N-N+1 »."
     },
     "comptage": {
-      "type_widget": "radio",
-      "required": true,
+      "type_widget": "nomenclature",
       "attribut_label": "Type de comptage",
-      "values": ["Total", "Partiel"]
+      "code_nomenclature_type": "LIMI_TYPE_COMPTAGE",
+      "type_util": "nomenclature",
+      "required": false
     },
     "denombrement": {
-      "type_widget": "select",
-      "required": true,
+      "type_widget": "nomenclature",
       "attribut_label": "Type de dénombrement",
-      "values": ["Terrestre", "Aérien", "Bateau"]
+      "code_nomenclature_type": "LIMI_TYPE_DENOMBREMENT",
+      "type_util": "nomenclature",
+      "required": false
     },
     "etat_eau_ter": {
-      "type_widget": "select",
-      "required": false,
-      "attribut_label": "Etat de l'eau (si domaine terrestre)",
-      "values": ["Normal", "Asséché", "Gelé"],
-      "hidden": "({meta}) =>  (meta.parents.site.properties.domaine != 'Terrestre' && meta.parents.site.properties.domaine != 'Mixte')"
+      "type_widget": "nomenclature",
+      "attribut_label": "État de l'eau (domaine terrestre)",
+      "code_nomenclature_type": "LIMI_ETAT_EAU_TER",
+      "type_util": "nomenclature",
+      "required": false
     },
     "etat_eau_dpm": {
-      "type_widget": "radio",
-      "required": false,
-      "attribut_label": "Etat de l'eau (si domaine maritime)",
-      "values": ["Haute Mer", "Basse Mer"],
-      "hidden": "({meta}) => (meta.parents.site.properties.domaine != 'Maritime' && meta.parents.site.properties.domaine != 'Mixte')"
+      "type_widget": "nomenclature",
+      "attribut_label": "État de l'eau (domaine maritime)",
+      "code_nomenclature_type": "LIMI_ETAT_EAU_DPM",
+      "type_util": "nomenclature",
+      "required": false
     },
     "coeff": {
       "type_widget": "number",
       "attribut_label": "Coefficient de marée",
-      "required": true
+      "required": false,
+      "definition": "Coefficient de marée (20 à 120)."
     },
     "meteo": {
-      "type_widget": "select",
-      "required": true,
+      "type_widget": "nomenclature",
       "attribut_label": "Conditions générales",
-      "values": ["Bonnes", "Médiocres", "Mauvaises"]
+      "code_nomenclature_type": "LIMI_METEO",
+      "type_util": "nomenclature",
+      "required": false
     },
     "brouillard": {
       "type_widget": "bool_checkbox",
-      "attribut_label": "Brouillard",
-      "value" : "false",
-      "hidden": "({value}) => (value.meteo != 'Médiocres' && value.meteo != 'Mauvaises')"
+      "attribut_label": "Brouillard"
     },
     "pluie": {
       "type_widget": "bool_checkbox",
-      "attribut_label": "Pluie",
-      "value" : "false",
-      "hidden": "({value}) => (value.meteo != 'Médiocres' && value.meteo != 'Mauvaises')"
+      "attribut_label": "Pluie"
     },
     "vent": {
       "type_widget": "bool_checkbox",
-      "attribut_label": "Vent",
-      "value" : "false",
-      "hidden": "({value}) => (value.meteo != 'Médiocres' && value.meteo != 'Mauvaises')"
+      "attribut_label": "Vent"
     },
     "evaporation": {
       "type_widget": "bool_checkbox",
-      "attribut_label": "Evaporation",
-      "value" : "false",
-      "hidden": "({value}) => (value.meteo != 'Médiocres' && value.meteo != 'Mauvaises')"
+      "attribut_label": "Évaporation"
     },
     "derangement": {
       "type_widget": "bool_checkbox",
-      "attribut_label": "Dérangement",
-      "value" : "false",
-      "hidden": "({value}) => (value.meteo != 'Médiocres' && value.meteo != 'Mauvaises')"
+      "attribut_label": "Dérangement"
+    },
+    "comments": {
+      "type_widget": "textarea",
+      "attribut_label": "Commentaires"
+    },
+    "medias": {
+      "hidden": true
     }
   },
   "change": [
-      "({objForm, meta}) => {",
-      "let cycle;",
-      "if(objForm.value.visit_date_min.month > 6){cycle = objForm.value.visit_date_min.year + '-' + (objForm.value.visit_date_min.year + 1) } else {cycle = (objForm.value.visit_date_min.year - 1) + '-' + objForm.value.visit_date_min.year};",
-      "if (!objForm.controls.cycle.dirty) {",
-      "objForm.patchValue({cycle})",
-      "}",
-      "}",
-      ""
-      ]
+    "({objForm, meta}) => {",
+    "  const toDate = (v) => {",
+    "    if (!v) { return null; }",
+    "    if (typeof v === 'object') {",
+    "      return v.year ? new Date(Date.UTC(v.year, v.month - 1, v.day)) : null;",
+    "    }",
+    "    const d = new Date(v);",
+    "    return isNaN(d.getTime()) ? null : d;",
+    "  };",
+    "  const d = toDate(objForm.value.visit_date_min);",
+    "  const ctrl = objForm.controls.cycle;",
+    "  if (!d || !ctrl || ctrl.dirty) { return; }",
+    "  const annee = d.getUTCFullYear();",
+    "  const mois = d.getUTCMonth() + 1;",
+    "  const cycle = mois > 6 ? annee + '-' + (annee + 1) : (annee - 1) + '-' + annee;",
+    "  if (objForm.value.cycle !== cycle) { objForm.patchValue({cycle}); }",
+    "}",
+    ""
+  ]
 }

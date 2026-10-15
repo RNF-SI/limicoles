@@ -1,29 +1,59 @@
 {
+  "genre": "F",
+  "label": "Observation",
+  "label_list": "Observations",
   "display_properties": [
     "cd_nom",
     "effectif",
     "precision",
+    "effectif_brut",
+    "comment_correction",
     "comments"
   ],
   "display_list": [
     "cd_nom",
     "effectif",
-    "precision"  
+    "precision"
   ],
   "specific": {
+    "cd_nom": {
+      "type_widget": "taxonomy",
+      "attribut_label": "Espèce",
+      "type_util": "taxonomy",
+      "id_list": "__MODULE.ID_LIST_TAXONOMY",
+      "required": true
+    },
     "effectif": {
       "type_widget": "number",
       "attribut_label": "Effectif",
-      "required": true
+      "required": false,
+      "min": 0
     },
     "precision": {
-      "type_widget": "select",
-      "required": true,
+      "type_widget": "nomenclature",
       "attribut_label": "Précision du comptage",
-      "values": ["Bonne précision", "Sous-estimation", "Non compté"]
+      "code_nomenclature_type": "LIMI_PRECISION_COMPTAGE",
+      "type_util": "nomenclature",
+      "required": false
+    },
+    "effectif_brut": {
+      "type_widget": "number",
+      "attribut_label": "Effectif brut (avant correction)",
+      "required": false,
+      "min": 0,
+      "definition": "Effectif saisi initialement, conservé lorsque l'effectif a été corrigé a posteriori."
+    },
+    "comment_correction": {
+      "type_widget": "textarea",
+      "attribut_label": "Commentaire de correction",
+      "required": false
     },
     "comments": {
-      "attribute_label": "Commentaire"
+      "type_widget": "textarea",
+      "attribut_label": "Commentaire"
+    },
+    "medias": {
+      "hidden": true
     }
   }
 }

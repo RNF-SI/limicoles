@@ -1,9 +1,49 @@
 {
-  "chained": false,
-  "cruved": {"C": 3, "U": 3, "D": 3},
+  "genre": "M",
   "label": "Site fonctionnel",
   "label_list": "Sites fonctionnels",
+  "cruved": {"C": 3, "U": 3, "D": 3},
   "sorts": [
-    {"prop": "sites_group_name"}
-  ]
+    {"prop": "sites_group_name", "dir": "asc"}
+  ],
+  "display_properties": [
+    "sites_group_name",
+    "sites_group_code",
+    "sites_group_description",
+    "comments",
+    "nb_sites",
+    "nb_visits"
+  ],
+  "display_list": [
+    "sites_group_name",
+    "sites_group_code",
+    "nb_sites",
+    "nb_visits"
+  ],
+  "specific": {
+    "sites_group_name": {
+      "type_widget": "text",
+      "attribut_label": "Nom du site fonctionnel",
+      "required": true
+    },
+    "sites_group_code": {
+      "type_widget": "text",
+      "attribut_label": "Code du site fonctionnel",
+      "required": false
+    },
+    "sites_group_description": {
+      "type_widget": "textarea",
+      "attribut_label": "Description"
+    },
+    "comments": {
+      "type_widget": "textarea",
+      "attribut_label": "Commentaires"
+    },
+    "nb_sites": {
+      "attribut_label": "Nb. de sites de comptage"
+    },
+    "nb_visits": {
+      "attribut_label": "Nb. de visites"
+    }
+  }
 }
